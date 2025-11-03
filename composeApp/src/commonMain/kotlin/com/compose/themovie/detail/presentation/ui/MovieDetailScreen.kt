@@ -3,6 +3,7 @@ package com.compose.themovie.detail.presentation.ui
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,6 +13,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -37,8 +40,10 @@ import com.compose.themovie.core.presentation.theme.customColorScheme
 import com.compose.themovie.core.presentation.ui.indicator.DotIndicator
 import com.compose.themovie.core.presentation.ui.Image
 import com.compose.themovie.core.presentation.ui.screenState.ContainerScreen
+import com.compose.themovie.detail.domain.model.ActorEntity
 import com.compose.themovie.detail.presentation.MovieDetailViewModel
 import com.compose.themovie.detail.presentation.intent.MovieDetailState
+import com.compose.themovie.detail.presentation.ui.item.ActorItem
 import com.compose.themovie.detail.presentation.ui.item.Detail
 import com.compose.themovie.detail.presentation.ui.item.Genre
 import com.compose.themovie.detail.presentation.ui.item.StarBadge
@@ -116,7 +121,25 @@ fun MovieDetailScreen(movieId: Int) {
                     color = MaterialTheme.customColorScheme.primary20,
                     style = typography.caption
                 )
+                Spacer(modifier = Modifier.height(21.dp))
+                ActorsSection(state.actors)
             }
+        }
+    }
+}
+
+@Composable
+private fun ActorsSection(actors: List<ActorEntity>) {
+    LazyRow(
+        modifier = Modifier
+            .fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(26.dp)
+    ) {
+        items(
+            items = actors,
+            key = {item -> "${item.id}-${item.hashCode()}"}
+        ) { item ->
+            ActorItem(actor = item)
         }
     }
 }
