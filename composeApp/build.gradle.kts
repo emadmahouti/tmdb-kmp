@@ -83,19 +83,6 @@ android {
     namespace = "com.compose.themovie"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
-    signingConfigs {
-
-        this.create("release") {
-            this.storeFile = File("/Users/emad/android/key/keystore")
-            this.keyAlias = "key0"
-            this.storePassword = "B1K6)^9zxjX9"
-            this.keyPassword = ",D~6x,14U>0g"
-
-            this.enableV2Signing = true
-            this.enableV1Signing = true
-        }
-    }
-
     defaultConfig {
         applicationId = "com.compose.themovie"
         minSdk = libs.versions.android.minSdk.get().toInt()
@@ -111,7 +98,6 @@ android {
     buildTypes {
         getByName("release") {
             isMinifyEnabled = false
-            this.signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {
