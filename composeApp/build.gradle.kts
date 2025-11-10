@@ -1,3 +1,6 @@
+import io.github.emadmahouti.kmp.dsl.commonConfig
+import io.github.emadmahouti.kmp.util.localProperty
+import org.gradle.kotlin.dsl.provideDelegate
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -7,10 +10,20 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlin.serialization)
+    id("io.github.emadmahouti.kmp.commonConfig") version "1.0.0"
 
 }
 
+val apiKey by localProperty()
+
 kotlin {
+    commonConfig {
+        packageName("com.compose.themovie")
+
+        buildConfigField("String", "API_KEY", "\"${apiKey}\"")
+        buildConfigField("String", "basemImageUrl", "\"https://image.tmdb.org/t/p/w500\"")
+    }
+
     androidTarget {
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_11)
