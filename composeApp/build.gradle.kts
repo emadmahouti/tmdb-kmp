@@ -10,7 +10,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlin.serialization)
-    id("io.github.emadmahouti.kmp.commonConfig") version "1.0.0"
+    alias(libs.plugins.kmp.config)
 
 }
 

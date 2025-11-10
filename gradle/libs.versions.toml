@@ -19,6 +19,7 @@ kotlinxDatetime = "0.7.1"
 kotlinxSerializationJson = "1.6.0"
 coil="3.3.0"
 navigationCompose = "2.9.1" # JetBrains Compose Multiplatform
+commonConfig = "1.0.0"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -60,6 +61,7 @@ compose-navigation = { module = "org.jetbrains.androidx.navigation:navigation-co
 
 [plugins]
 kotlin-serialization = {id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin"}
+kmp-config = {id = "io.github.emadmahouti.kmp.commonConfig", version.ref = "commonConfig"}
 androidApplication = { id = "com.android.application", version.ref = "agp" }
 androidLibrary = { id = "com.android.library", version.ref = "agp" }
 composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
