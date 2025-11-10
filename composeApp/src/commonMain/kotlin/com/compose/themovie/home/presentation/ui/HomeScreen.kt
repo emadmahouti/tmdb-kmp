@@ -41,7 +41,6 @@ import com.compose.themovie.core.presentation.ui.Image
 import com.compose.themovie.core.presentation.ui.TopBar
 import com.compose.themovie.core.presentation.ui.screenState.ContainerScreen
 import com.compose.themovie.core.presentation.ui.screenState.state
-import com.compose.themovie.core.util.imageBaseUrl
 import com.compose.themovie.home.domain.model.HomeEntity
 import com.compose.themovie.home.presentation.HomeViewModel
 import com.compose.themovie.home.presentation.util.HomeCallbacks
@@ -157,7 +156,7 @@ fun SpotlightItem(modifier: Modifier, data: HomeEntity) {
             modifier = modifier
                 .fillMaxSize()
                 .background(color = Color.LightGray),
-            url = imageBaseUrl + data.backdropPath
+            url =  data.backdropPath
         )
     }
 }
@@ -184,7 +183,7 @@ fun HomeItem(modifier: Modifier, data: HomeEntity, index: Int) {
                 modifier = Modifier
                     .fillMaxSize()
                     .background(color = Color.LightGray),
-                url = imageBaseUrl + data.poster
+                url =  data.poster
             )
             Text(
                 modifier = Modifier

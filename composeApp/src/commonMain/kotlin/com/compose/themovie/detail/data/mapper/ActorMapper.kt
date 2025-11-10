@@ -1,6 +1,6 @@
 package com.compose.themovie.detail.data.mapper
 
-import com.compose.themovie.core.util.imageBaseUrl
+import com.compose.themovie.Config
 import com.compose.themovie.detail.data.model.ActorResponse
 import com.compose.themovie.detail.data.model.CreditsResponse
 import com.compose.themovie.detail.domain.model.ActorEntity
@@ -20,6 +20,6 @@ fun ActorResponse.map(): ActorEntity {
     return ActorEntity(
         id = this.id,
         name = this.name,
-        profile = imageBaseUrl + this.profile
+        profile = Config.basemImageUrl + this.profile
     )
 }

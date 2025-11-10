@@ -1,6 +1,6 @@
 package com.compose.themovie.core.data.network.service
 
-import com.compose.themovie.core.util.Config
+import com.compose.themovie.Config
 import io.ktor.util.StringValues
 
 class HeaderProvider {
@@ -8,7 +8,7 @@ class HeaderProvider {
 
     operator fun invoke() = run {
         StringValues.build {
-            append(tokenKey, "Bearer ${Config.accessToken}")
+            append(tokenKey, "Bearer ${Config.API_KEY}")
         }
     }
 }
